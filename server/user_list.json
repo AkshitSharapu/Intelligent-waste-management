@@ -1,0 +1,20 @@
+[
+  {
+    "_id": "69878151cc385ccbb840e00a",
+    "name": "Driver Bob",
+    "email": "driver@example.com",
+    "role": "Driver"
+  },
+  {
+    "_id": "69878151cc385ccbb840e009",
+    "name": "Admin User",
+    "email": "admin@example.com",
+    "role": "Admin"
+  },
+  {
+    "_id": "69878151cc385ccbb840e00b",
+    "name": "Citizen Jane",
+    "email": "citizen@example.com",
+    "role": "Citizen"
+  }
+]

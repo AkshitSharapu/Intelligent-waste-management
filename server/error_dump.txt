@@ -1,0 +1,10 @@
+
+Name: TypeError
+Message: next is not a function
+Stack: TypeError: next is not a function
+    at model.<anonymous> (C:\projects\smart-waste-management\server\models\User.js:18:5)
+    at async Kareem.execPre (C:\projects\smart-waste-management\server\node_modules\kareem\index.js:65:24)
+    at async model.$__save (C:\projects\smart-waste-management\server\node_modules\mongoose\lib\model.js:369:5)
+    at async model.save (C:\projects\smart-waste-management\server\node_modules\mongoose\lib\model.js:609:5)
+    at async test (C:\projects\smart-waste-management\server\debug_user.js:21:9)
+JSON: {}

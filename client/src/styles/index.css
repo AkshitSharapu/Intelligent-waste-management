@@ -1,0 +1,515 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg-color: #030712;
+  --card-bg: rgba(17, 24, 39, 0.6);
+  --sidebar-bg: rgba(17, 24, 39, 0.8);
+  --primary: #0ea5e9;
+  /* Sky 500 */
+  --primary-glow: rgba(14, 165, 233, 0.5);
+  --accent: #10b981;
+  /* Emerald 500 */
+  --accent-glow: rgba(16, 185, 129, 0.5);
+  --danger: #f43f5e;
+  /* Rose 500 */
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.05);
+  --font-family: 'Outfit', 'Inter', sans-serif;
+}
+
+/* Reset and Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(14, 165, 233, 0.15), transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(244, 63, 94, 0.15), transparent 25%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border-radius: 24px;
+  border-top: 1px solid var(--glass-highlight);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.5);
+}
+
+.glass-sidebar {
+  background: var(--sidebar-bg);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid var(--glass-border);
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  box-sizing: border-box;
+  z-index: 50;
+}
+
+/* ... */
+
+/* Layouts */
+.main-content {
+  margin-left: 260px;
+  padding: 2.5rem;
+  min-height: 100vh;
+}
+
+.grid-dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+/* Stats Cards */
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Form Elements */
+.glass-input {
+  width: 100%;
+  padding: 1rem 1.25rem;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  border-radius: 12px;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+
+.glass-input:hover {
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25), 0 8px 20px -4px rgba(0, 0, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.glass-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+/* Fix for browser autofill overriding glassmorphism */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  transition: background-color 5000s ease-in-out 0s;
+  -webkit-text-fill-color: white !important;
+  caret-color: white;
+  color-scheme: dark;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, #3b82f6 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.3);
+  transition: all 0.2s;
+  font-family: var(--font-family);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-logout {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: var(--font-family);
+}
+
+.btn-logout:hover {
+  background: rgba(244, 63, 94, 0.1);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Utilities */
+.scroll-hidden {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scroll-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: gradient 5s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Utility */
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Responsive Dashboard Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.dashboard-column-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dashboard-column-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mobile-nav-toggle {
+  display: none;
+  /* Hidden by default on desktop */
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1001;
+  /* Above sidebar */
+  padding: 0.75rem;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.2s;
+}
+
+.mobile-nav-toggle:hover {
+  background: rgba(30, 41, 59, 1);
+}
+
+/* Mobile & Tablet Adjustments */
+.mobile-header {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    /* Stack columns vertically */
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    padding: 1rem !important;
+    /* Symmetric padding for all roles on tablet/mobile */
+    padding-top: 90px !important;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Restore middle-centering for Admin and Driver on Tablet/Mobile */
+  .grid-dashboard.driver-mode,
+  .grid-dashboard.admin-mode {
+    width: 100% !important;
+    max-width: 500px !important;
+    /* Constrain width for better centering */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1.5rem !important;
+    padding: 1rem 3rem !important;
+    /* Increase horizontal padding */
+    margin: 0 auto !important;
+  }
+
+  /* Keep Citizen dashboard edge-to-edge centering */
+  .grid-dashboard.citizen-mode {
+    width: 100% !important;
+    max-width: 600px !important;
+    /* Constrain width for better centering */
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 1.5rem !important;
+    padding: 1rem 2rem !important;
+    /* Increase horizontal padding */
+    margin: 0 auto !important;
+  }
+
+  /* Properly centered cards for Admin and Driver */
+  .grid-dashboard.driver-mode>div,
+  .grid-dashboard.admin-mode>div {
+    width: 100% !important;
+    margin: 0 !important;
+    max-width: none !important;
+    padding: 1.5rem !important;
+    /* Restore proper card padding */
+  }
+
+  /* Properly centered cards for Citizen */
+  .grid-dashboard.citizen-mode>div,
+  .citizen-column>div.glass-panel:first-child {
+    width: 100% !important;
+    margin: 0 !important;
+    max-width: none !important;
+    padding: 1.5rem !important;
+    /* Restore proper card padding */
+  }
+
+  /* Force column containers to center children */
+  .dashboard-column-left,
+  .citizen-column {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* Layout & Spacing Compactness */
+  .dashboard-grid,
+  .dashboard-column-left,
+  .dashboard-column-right {
+    gap: 1rem !important;
+    width: 100% !important;
+  }
+
+  /* Force Dashboard Column to center its children */
+  .dashboard-column-left {
+    align-items: center !important;
+  }
+
+  .grid-dashboard.citizen-mode {
+    padding-top: 1.25rem !important;
+    padding-bottom: 2rem !important;
+    padding-left: 0 !important;
+    /* Keep Citizen centered with 0 side padding */
+    padding-right: 0 !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+  }
+
+  .citizen-column {
+    padding-top: 1.25rem !important;
+    margin: 0 auto !important;
+    /* Center the column contents */
+  }
+
+  .glass-panel {
+    padding: 1rem !important;
+  }
+
+  /* Typography Adjustments */
+  h1 {
+    font-size: 1.5rem !important;
+  }
+
+  h2 {
+    font-size: 1.25rem !important;
+  }
+
+  h3 {
+    font-size: 1.1rem !important;
+  }
+
+  /* Mobile Header */
+  .mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: rgba(3, 7, 18, 0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 1rem;
+    /* Fixed Positioning */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 1002;
+    /* Ensure it stays above sidebars */
+  }
+
+  /* Make logo text bigger on mobile */
+  .mobile-header .text-gradient {
+    font-size: 1.75rem !important;
+    font-weight: 800 !important;
+  }
+
+  .mobile-header-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .glass-sidebar {
+    position: fixed;
+    left: -100%;
+    /* Fully hide off-screen */
+    top: 0;
+    bottom: 0;
+    width: 280px;
+    z-index: 1000;
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(3, 7, 18, 0.95);
+    /* More opaque on mobile */
+    backdrop-filter: blur(20px);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+    padding-top: 100px !important;
+    /* Clear the header */
+  }
+
+  .glass-sidebar.open {
+    left: 0;
+  }
+
+  /* Right Sidebar (Slide-out) */
+  .dashboard-column-right {
+    position: fixed;
+    right: -100%;
+    top: 0;
+    bottom: 0;
+    width: 300px;
+    /* Slightly wider for widgets */
+    z-index: 1000;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: rgba(3, 7, 18, 0.95);
+    backdrop-filter: blur(20px);
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    padding: 100px 2rem 150px 2rem !important;
+    /* Huge bottom padding to clear mobile UI */
+    /* Clear header and restore padding */
+    /* Restore padding for inside sidebar */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    /* Smooth scrolling on iOS */
+  }
+
+  /* Disable nested scrolling in sidebars on mobile: Let the container expand */
+  .dashboard-column-right .scroll-hidden {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+
+  .dashboard-column-right.open {
+    right: 0;
+  }
+
+
+  .mobile-nav-toggle {
+    display: none;
+  }
+}

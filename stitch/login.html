@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | EcoManage India Neon</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#39FF14",
+                        "neon-green": "#39FF14",
+                        "dark-bg": "#050a06",
+                        "glass-bg": "rgba(5, 10, 6, 0.8)",
+                        "sage-dim": "#4a6352"
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.15rem",
+                        "lg": "0.4rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --neon-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
+            --neon-border: 0 0 10px rgba(57, 255, 20, 0.2);
+        }
+        .glass-container {
+            background: rgba(5, 10, 6, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(57, 255, 20, 0.15);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(57, 255, 20, 0.05);
+        }
+        .neon-border-glow {
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.1);
+        }
+        .neon-input {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            transition: all 0.3s ease;
+        }
+        .neon-input:focus {
+            border-color: #39FF14;
+            box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+        }
+        .neon-btn {
+            background: #39FF14;
+            color: #050a06;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        .neon-btn:hover {
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.6);
+            transform: translateY(-1px);
+        }
+        .bg-neon-city {
+            background-image: linear-gradient(rgba(5, 10, 6, 0.4), rgba(5, 10, 6, 0.9)), url(https://lh3.googleusercontent.com/aida-public/AB6AXuA2jdSYV6nWjUxPrIbwCryS0xVUwXWSr_2wIfmXZoLqerDv9GyHFZY2K4bMUrpU9anmw17QPBEQouznVmi9CZHf_97t7nMXTg3Pvd_jId-Z2JopNBGGNGT5ks4pB6W4kN7D1QL7_38A2EKCVhjD-uJ-pikZp1jYtYHY_ugf81RviBkBKc0kDl3gisPCzSzs3rLxpON5zrNMGIBOyE_WSoE-cpqWcS5OBCb_2JPNGBMB-FjLbcdaDlhcbXgQJTUqOxUmISIlHezqxgqq);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .neon-text-glow {
+            text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+        }
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 5;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(57, 255, 20, 0.03) 50%, rgba(0, 0, 0, 0) 100%);
+            position: absolute;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="font-display bg-dark-bg text-white selection:bg-neon-green selection:text-dark-bg">
+<div class="relative min-h-screen flex items-center justify-center overflow-hidden bg-neon-city">
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#050a06_100%)] pointer-events-none"></div>
+<div class="absolute top-0 left-0 w-full h-full pointer-events-none opacity-20">
+<div class="absolute top-[10%] left-[20%] w-[500px] h-[500px] bg-neon-green/10 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-[10%] right-[20%] w-[600px] h-[600px] bg-neon-green/5 rounded-full blur-[150px]"></div>
+</div>
+<div class="w-full max-w-[480px] px-6 py-12 z-10">
+<div class="glass-container rounded-3xl p-8 md:p-10 neon-border-glow relative overflow-hidden">
+<div class="absolute -top-[50%] -left-[50%] w-[200%] h-[200%] bg-[linear-gradient(45deg,transparent_45%,rgba(57,255,20,0.05)_50%,transparent_55%)] pointer-events-none"></div>
+<div class="flex flex-col items-center mb-10 relative">
+<div class="w-16 h-16 bg-transparent border-2 border-neon-green rounded-xl flex items-center justify-center mb-6 shadow-[0_0_15px_rgba(57,255,20,0.4)]">
+<span class="material-symbols-outlined text-neon-green text-4xl neon-text-glow">biotech</span>
+</div>
+<div class="text-center">
+<h2 class="text-neon-green font-bold tracking-[0.3em] uppercase text-[10px] mb-3 neon-text-glow">SWACHH BHARAT PROTOCOL v2.0</h2>
+<h1 class="text-4xl font-bold tracking-tight mb-2 text-white">नमस्ते <span class="text-neon-green opacity-50">•</span> NAMASTE</h1>
+<p class="text-sage-dim text-sm font-medium">Accessing Intelligent Grid Management</p>
+</div>
+</div>
+<div class="flex p-1 bg-black/60 rounded-xl mb-8 border border-white/5">
+<label class="flex-1">
+<input checked="" class="hidden peer" name="role" type="radio" value="citizen"/>
+<div class="flex items-center justify-center py-2.5 rounded-lg cursor-pointer text-xs font-bold uppercase tracking-wider transition-all peer-checked:bg-neon-green peer-checked:text-dark-bg text-white/50 hover:text-white">
+                        Citizen
+                    </div>
+</label>
+<label class="flex-1">
+<input class="hidden peer" name="role" type="radio" value="driver"/>
+<div class="flex items-center justify-center py-2.5 rounded-lg cursor-pointer text-xs font-bold uppercase tracking-wider transition-all peer-checked:bg-neon-green peer-checked:text-dark-bg text-white/50 hover:text-white">
+                        Operator
+                    </div>
+</label>
+<label class="flex-1">
+<input class="hidden peer" name="role" type="radio" value="admin"/>
+<div class="flex items-center justify-center py-2.5 rounded-lg cursor-pointer text-xs font-bold uppercase tracking-wider transition-all peer-checked:bg-neon-green peer-checked:text-dark-bg text-white/50 hover:text-white">
+                        Command
+                    </div>
+</label>
+</div>
+<form class="space-y-6">
+<div class="flex flex-col gap-2">
+<label class="text-[10px] font-bold uppercase tracking-widest text-neon-green/70 ml-1">Digital Identity / Aadhaar</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-neon-green/40 text-xl">fingerprint</span>
+<input class="w-full pl-12 pr-4 py-4 rounded-xl neon-input text-white outline-none placeholder:text-white/20 text-sm" placeholder="UIDAI Link / Email" type="email"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center ml-1">
+<label class="text-[10px] font-bold uppercase tracking-widest text-neon-green/70">Secure Neural Key</label>
+<a class="text-[10px] font-bold text-neon-green/50 hover:text-neon-green uppercase tracking-widest transition-all" href="#">Lost Key?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-neon-green/40 text-xl">security</span>
+<input class="w-full pl-12 pr-12 py-4 rounded-xl neon-input text-white outline-none placeholder:text-white/20 text-sm" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 hover:text-neon-green transition-colors" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-3 ml-1">
+<div class="relative flex items-center">
+<input class="peer appearance-none w-4 h-4 border border-neon-green/30 rounded bg-black/50 checked:bg-neon-green cursor-pointer transition-all" id="remember" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-[12px] text-dark-bg pointer-events-none opacity-0 peer-checked:opacity-100 left-0.5">check</span>
+</div>
+<label class="text-xs text-white/50 font-medium cursor-pointer hover:text-white transition-colors" for="remember">Maintain Session Connection</label>
+</div>
+<button class="w-full py-4 neon-btn font-black rounded-xl flex items-center justify-center gap-3 mt-4" type="submit">
+<span class="text-sm">Initialize Authentication</span>
+<span class="material-symbols-outlined text-xl">sensors</span>
+</button>
+</form>
+<div class="mt-8 text-center">
+<p class="text-[11px] text-white/40 uppercase tracking-widest font-bold">
+                    Not in the registry? 
+                    <a class="text-neon-green hover:underline decoration-2 underline-offset-4 ml-2" href="#">Register Link</a>
+</p>
+</div>
+</div>
+<div class="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-4 text-[9px] text-white/30 uppercase tracking-[0.3em] font-black">
+<a class="hover:text-neon-green transition-colors flex items-center gap-2" href="#"><span class="w-1 h-1 bg-neon-green rounded-full"></span>Node Status</a>
+<a class="hover:text-neon-green transition-colors flex items-center gap-2" href="#"><span class="w-1 h-1 bg-neon-green rounded-full"></span>Protocol Privacy</a>
+<a class="hover:text-neon-green transition-colors flex items-center gap-2" href="#"><span class="w-1 h-1 bg-neon-green rounded-full"></span>Grid Support</a>
+</div>
+</div>
+</div>
+
+</body></html>
